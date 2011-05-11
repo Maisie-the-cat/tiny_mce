@@ -11,7 +11,6 @@
 <script type="text/javascript">
 QUnit.config.autostart = false;
 function check_plugin_order(order){
-	console.log(order);
 	deepEqual(plugin_load_order, order, "Load order for plugins");
 }
 test('PluginDependencyIsLoaded', function() {
@@ -20,11 +19,11 @@ test('PluginDependencyIsLoaded', function() {
 });
 var plugin_load_order =[];
 tinymce.create('tinymce.plugins.One', {
-	init: function(ed, url) {console.log("one");plugin_load_order.push("one");}
+	init: function(ed, url) {plugin_load_order.push("one");}
 });
 
 tinymce.create('tinymce.plugins.Two', {
-	init: function(ed, url) {console.log("two");plugin_load_order.push("two");}
+	init: function(ed, url) {plugin_load_order.push("two");}
 });
 tinymce.create('tinymce.plugins.Three', {
 	init: function(ed, url) {plugin_load_order.push("three");}
