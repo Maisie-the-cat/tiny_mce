@@ -23,7 +23,7 @@ define('tinymce/inlight/core/SelectionMatcher', [
 		};
 	};
 
-	// emptyTextBlock :: [Elements] -> String -> (Editor -> Matcher.result | Null)
+	// emptyTextBlock :: [Elements], String -> (Editor -> Matcher.result | Null)
 	var emptyTextBlock = function (elements, id) {
 		return function (editor) {
 			var i, textBlockElementsMap = editor.schema.getTextBlockElements();
