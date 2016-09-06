@@ -5,20 +5,17 @@ asynctest(
     'ephox.agar.api.Chain',
     'ephox.agar.api.Guard',
     'ephox.agar.api.NamedChain',
-    'ephox.agar.api.Step',
     'ephox.alloy.api.GuiFactory',
     'ephox.alloy.test.GuiSetup',
     'ephox.alloy.test.Sinks',
     'ephox.perhaps.Result',
-    'ephox.sugar.api.Compare',
     'ephox.sugar.api.Css',
-    'ephox.sugar.api.PredicateExists',
     'ephox.sugar.api.Scroll',
     'global!Error',
     'global!setTimeout'
   ],
  
-  function (Chain, Guard, NamedChain, Step, GuiFactory, GuiSetup, Sinks, Result, Compare, Css, PredicateExists, Scroll, Error, setTimeout) {
+  function (Chain, Guard, NamedChain, GuiFactory, GuiSetup, Sinks, Result, Css, Scroll, Error, setTimeout) {
     var success = arguments[arguments.length - 2];
     var failure = arguments[arguments.length - 1];
 
