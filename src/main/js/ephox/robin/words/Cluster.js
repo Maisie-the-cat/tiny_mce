@@ -251,13 +251,17 @@ define(
     var zone = Struct.immutableBag([ 'lang', 'words', 'elements' ], [ ]);
 
     /**
+     * Searches from the element left and right until it amasses a single zone where
+     * the language is all the same, and no word boundaries exist (except for the first node)
      * Searches for words within the element or that span the edge of the element.
      *
      * Returns the words found and the elements that contain the words (not split on word boundaries).
      *  'words' is an array of strings being the words detected from the zone items.
      *  'zone' contains the dom nodes from the clustering data structure detected in an element.
      */
-    var generate = function (universe, element, optimise) {
+     var inline = function (universe, element) {
+      // An Extract.all flag used for not expanding children.
+      var optimise = Fun.constant(false);
       var rawCluster = Clustering.words(universe, element, optimise);
       var cluster = rawCluster.all();
       var items = Arr.map(cluster, function (c) { return c.item(); });      
@@ -271,13 +275,8 @@ define(
         })
       ];
 
-      var recalculate = function () {
-        return generate(universe, element, optimise);
-      };
-     
       return {
-        zones: Fun.constant(zones),
-        recalculate: recalculate
+        zones: Fun.constant(zones)
       };
     };
 
@@ -288,7 +287,7 @@ define(
     };
 
     return {
-      generate: generate,
+      inline: inline,
       block: block,
       empty: empty
     };
