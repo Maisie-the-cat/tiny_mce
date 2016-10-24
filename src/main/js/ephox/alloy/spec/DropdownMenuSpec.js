@@ -23,6 +23,7 @@ define(
         FieldSchema.defaulted('onOpen', Fun.noop),
         FieldSchema.defaulted('onExecute', Option.none),
         FieldSchema.defaulted('toggleClass', 'alloy-selected-button'),
+        FieldSchema.defaulted('processData', Fun.identity),
         FieldSchema.strict('dom'),
         FieldSchema.field(
           'view',
@@ -45,7 +46,7 @@ define(
       var open = function (component, sandbox) {
         var fetcher = detail.fetch();
         
-        var futureData = fetcher();
+        var futureData = fetcher().map(detail.processData());
         // Resolve the future to open the dropdown
         sandbox.apis().openSandbox(futureData).get(function () { });
       };
