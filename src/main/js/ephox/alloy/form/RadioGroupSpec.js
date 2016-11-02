@@ -77,8 +77,6 @@ define(
     //       Merger.deepMerge(
 
     var builder = function (info) {
-      var name = info.name();
-
       var placeholders = {
         '<alloy.form.radio-fields>': UiSubstitutes.multiple(
           Arr.bind(info.candidates(), function (candidate, i) {
@@ -87,11 +85,14 @@ define(
                 info.members().radio().munge(candidate),
                 {
                   dom: {
+                    tag: 'input',
                     attributes: Objects.wrapAll(
-                      Arr.flatten([
-                        info.useName() ? [ { key: 'name', value: name } ] : [ ],
-                        [ { key: 'role', value: 'radio' } ]
-                      ])
+                      [ 
+                        { key: 'type', value: 'radio' },
+                        { key: 'name', value: info.name() },
+                        { key: 'role', value: 'radio' },
+                        { key: 'value', value: candidate.value }
+                      ]
                     )
                   },
                   focusing: true,
@@ -99,6 +100,7 @@ define(
                     SystemEvents.execute(),
                     EventHandler.nu({
                       run: function (radio) {
+                        // FIX: Hard coded to traditional radio buttons
                         Checked.set(radio.element(), true);
                       }
                     })
