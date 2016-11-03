@@ -6,7 +6,7 @@ define(
   ],
 
   function (BehaviourExport) {
-    return BehaviourExport.bulid(
+    return BehaviourExport.build(
       'transitioning',
       [
         'transition',
