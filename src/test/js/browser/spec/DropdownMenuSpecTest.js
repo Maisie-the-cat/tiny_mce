@@ -114,7 +114,7 @@ asynctest(
     }, function (doc, body, gui, component, store) {
       var dropdown = component.getSystem().getByUid('test-dropdown').getOrDie();
 
-      var components = {
+      var focusables = {
         toolsMenu: { label: 'tools-menu', selector: '[data-alloy-menu-value="tools-menu"]' },
         packagesMenu: { label: 'packages-menu', selector: '[data-alloy-menu-value="packages-menu"]' },
         sortbyMenu: { label: 'sortby-menu', selector: '[data-alloy-menu-value="sortby-menu"]' },
@@ -181,13 +181,13 @@ asynctest(
         sTestMenus(
           'Initially',
           [ ],
-          components.button,
+          focusables.button,
           [ ], [ ], [ 
-            components.toolsMenu,
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+            focusables.toolsMenu,
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
         Keyboard.sKeydown(doc, Keys.enter(), { }),
@@ -202,12 +202,12 @@ asynctest(
         sTestMenus(
           'After open',
           [ ],
-          components.packages,
-          [ components.toolsMenu ], [ ], [ 
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.packages,
+          [ focusables.toolsMenu ], [ ], [ 
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -216,11 +216,11 @@ asynctest(
         sTestMenus(
           'After expand packages menu',
           [ ],
-          components.sortby,
-          [ components.packagesMenu ], [ components.toolsMenu ], [ 
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.sortby,
+          [ focusables.packagesMenu ], [ focusables.toolsMenu ], [ 
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -229,12 +229,12 @@ asynctest(
         sTestMenus(
           'After collapse packages menu',
           [ ],
-          components.packages,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.packages,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -243,11 +243,11 @@ asynctest(
         sTestMenus(
           'After expanding packages menu with right arrow',
           [ ],
-          components.sortby,
-          [ components.packagesMenu ], [ components.toolsMenu ], [ 
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.sortby,
+          [ focusables.packagesMenu ], [ focusables.toolsMenu ], [ 
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -256,10 +256,10 @@ asynctest(
         sTestMenus(
           'After expanding sortby menu with space arrow',
           [ ],
-          components.strings,
-          [ components.sortbyMenu ], [ components.toolsMenu, components.packagesMenu ], [ 
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.strings,
+          [ focusables.sortbyMenu ], [ focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -268,10 +268,10 @@ asynctest(
         sTestMenus(
           'After pressing down in sortby menu',
           [ ],
-          components.numbers,
-          [ components.sortbyMenu ], [ components.toolsMenu, components.packagesMenu ], [ 
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.numbers,
+          [ focusables.sortbyMenu ], [ focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -280,11 +280,11 @@ asynctest(
         sTestMenus(
           'After pressing down in sortby menu',
           [ ],
-          components.sortby,
-          [ components.packagesMenu ], [ components.toolsMenu ], [ 
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.sortby,
+          [ focusables.packagesMenu ], [ focusables.toolsMenu ], [ 
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
        
@@ -293,10 +293,10 @@ asynctest(
         sTestMenus(
           'After pressing right again after Escape',
           [ ],
-          components.strings,
-          [ components.sortbyMenu ], [ components.toolsMenu, components.packagesMenu ], [ 
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.strings,
+          [ focusables.sortbyMenu ], [ focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -306,9 +306,9 @@ asynctest(
         sTestMenus(
           'After pressing right again after Escape',
           [ ],
-          components.doubled,
-          [ components.numbersMenu ], [ components.sortbyMenu, components.toolsMenu, components.packagesMenu ], [ 
-            components.stringsMenu
+          focusables.doubled,
+          [ focusables.numbersMenu ], [ focusables.sortbyMenu, focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.stringsMenu
           ]
         ),
 
@@ -317,41 +317,41 @@ asynctest(
         sTestMenus(
           'After pressing enter on last level',
           [ 'doubled' ],
-          components.doubled,
-          [ components.numbersMenu ], [ components.sortbyMenu, components.toolsMenu, components.packagesMenu ], [ 
-            components.stringsMenu
+          focusables.doubled,
+          [ focusables.numbersMenu ], [ focusables.sortbyMenu, focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.stringsMenu
           ]
         ),
 
         // Hover on "strings"
-        Mouse.sHoverOn(gui.element(), components.strings.selector),
+        Mouse.sHoverOn(gui.element(), focusables.strings.selector),
         sTestMenus(
           'After hovering on "strings"',
           [ ],
-          components.versions,
-          [ components.stringsMenu ], [ components.sortbyMenu, components.toolsMenu, components.packagesMenu ], [ 
-            components.numbersMenu
+          focusables.versions,
+          [ focusables.stringsMenu ], [ focusables.sortbyMenu, focusables.toolsMenu, focusables.packagesMenu ], [ 
+            focusables.numbersMenu
           ]
         ),
 
         // Click on "about"
-        Mouse.sClickOn(gui.element(), components.about.selector),
+        Mouse.sClickOn(gui.element(), focusables.about.selector),
         // Menus are somewhat irrelevant here, because the hover would have changed them,
         // not the click
         store.sAssertEq('Checking about fired', [ 'about' ]),
         store.sClear,
 
         // Hover on "about"
-        Mouse.sHoverOn(gui.element(), components.about.selector),
+        Mouse.sHoverOn(gui.element(), focusables.about.selector),
         sTestMenus(
           'After hovering on "strings"',
           [ ],
-          components.about,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.about,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -360,12 +360,12 @@ asynctest(
         sTestMenus(
           'Pressing <right> on "about" does nothing',
           [ ],
-          components.about,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.about,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -374,12 +374,12 @@ asynctest(
         sTestMenus(
           'After pressing <tab> from about',
           [ ],
-          components.widget,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.widget,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
@@ -388,20 +388,20 @@ asynctest(
         sTestMenus(
           'After pressing <enter> on inline widget',
           [ ],
-          components.widgetOne,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.widgetOne,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         ),
 
         NavigationUtils.sequence(
           doc, Keys.right(), {}, [
-            components.widgetTwo,
-            components.widgetThree,
-            components.widgetOne
+            focusables.widgetTwo,
+            focusables.widgetThree,
+            focusables.widgetOne
           ]
         ),
 
@@ -410,12 +410,12 @@ asynctest(
         sTestMenus(
           'After pressing <escape> inside inline widget',
           [ ],
-          components.widget,
-          [ components.toolsMenu ], [ ], [
-            components.packagesMenu,
-            components.sortbyMenu,
-            components.stringsMenu,
-            components.numbersMenu
+          focusables.widget,
+          [ focusables.toolsMenu ], [ ], [
+            focusables.packagesMenu,
+            focusables.sortbyMenu,
+            focusables.stringsMenu,
+            focusables.numbersMenu
           ]
         )
       ];
