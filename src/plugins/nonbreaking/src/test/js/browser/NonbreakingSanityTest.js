@@ -3,14 +3,13 @@ asynctest(
   [
     'ephox.agar.api.ApproxStructure',
     'ephox.agar.api.Pipeline',
-    'ephox.agar.api.Step',
     'ephox.mcagar.api.TinyApis',
     'ephox.mcagar.api.TinyLoader',
     'ephox.mcagar.api.TinyUi',
     'tinymce.plugins.nonbreaking.Plugin',
     'tinymce.themes.modern.Theme'
   ],
-  function (ApproxStructure, Pipeline, Step, TinyApis, TinyLoader, TinyUi, NonbreakingPlugin, ModernTheme) {
+  function (ApproxStructure, Pipeline, TinyApis, TinyLoader, TinyUi, NonbreakingPlugin, ModernTheme) {
     var success = arguments[arguments.length - 2];
     var failure = arguments[arguments.length - 1];
 
