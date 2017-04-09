@@ -26,8 +26,7 @@ define(
         selector: '.tiny-text',
         theme: 'mobile',
         plugins: 'lists',
-        content_css_url: '../../main/css',
-        skin_url: '../../../../../skins/lightgray/dist/lightgray'
+        mobile_skin_url: '../../main/css'
       });
     };
   }
