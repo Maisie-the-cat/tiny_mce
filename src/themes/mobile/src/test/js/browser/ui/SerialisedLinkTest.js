@@ -35,6 +35,8 @@ asynctest(
     'ephox.sugar.api.properties.TextContent',
     'ephox.sugar.api.search.Traverse',
     'global!navigator',
+    'tinymce.themes.mobile.test.ui.TestSelectors',
+    'tinymce.themes.mobile.test.ui.TestUi',
     'tinymce.themes.mobile.ui.IosRealm',
     'tinymce.themes.mobile.ui.LinkButton'
   ],
@@ -42,7 +44,7 @@ asynctest(
   function (
     ApproxStructure, Assertions, Chain, FocusTools, GeneralSteps, Keyboard, Keys, Logger, Mouse, Pipeline, Step, UiControls, UiFinder, Waiter, Attachment, AlloyLogger,
     GuiSetup, TestStore, FieldPresence, FieldSchema, ValueSchema, Cell, Fun, Result, Focus, Body, Element, Attr, Css, Html, TextContent, Traverse, navigator,
-    IosRealm, LinkButton
+    TestSelectors, TestUi, IosRealm, LinkButton
   ) {
     var success = arguments[arguments.length - 2];
     var failure = arguments[arguments.length - 1];
@@ -139,23 +141,11 @@ asynctest(
       );
     };
 
-    var cGetFocused = Chain.binder(function () {
-      return Focus.active().fold(function () {
-        return Result.error('Could not find focused element');
-      }, Result.value);
-    });
-
-    var cGetParent = Chain.binder(function (elem) {
-      return Traverse.parent(elem).fold(function () {
-        return Result.error('Could not find parent of ' + AlloyLogger.element(elem));
-      }, Result.value);
-    });
-
     var sClickNavigation = function (selector) {
       return Chain.asStep({ }, [
-        cGetFocused,
-        cGetParent,
-        cGetParent,
+        TestUi.cGetFocused,
+        TestUi.cGetParent,
+        TestUi.cGetParent,
         UiFinder.cFindIn(selector),
         Mouse.cClick
       ]);
@@ -213,11 +203,11 @@ asynctest(
       sAssertUrlFocused
     ]);
 
-    var sClickLink = Mouse.sClickOn(realm.element(), '.tinymce-mobile-icon-link');
+    var sClickLink = Mouse.sClickOn(realm.element(), TestSelectors.link());
 
     var sSetFieldValue = function (value) {
       return Chain.asStep({ }, [
-        cGetFocused,
+        TestUi.cGetFocused,
         UiControls.cSetValue(value)
       ]);
     };
