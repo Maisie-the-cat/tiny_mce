@@ -1,5 +1,5 @@
 asynctest(
-  'browser.tinymce.plugins.table.DefaultTableToolbarTest',
+  'browser.tinymce.plugins.table.DisableTableToolbarTest',
   [
     'ephox.agar.api.Assertions',
     'ephox.agar.api.Chain',
@@ -29,7 +29,7 @@ asynctest(
       var tinyApis = TinyApis(editor);
 
       Pipeline.async({}, [
-        Logger.t('check that table toolbar is disabled', GeneralSteps.sequence([
+        Logger.t('test that table toolbar can be disabled', GeneralSteps.sequence([
           tinyApis.sFocus,
           tinyApis.sSetSetting('table_toolbar', 'tableprops tabledelete'),
           tinyApis.sSetContent(tableHtml),
