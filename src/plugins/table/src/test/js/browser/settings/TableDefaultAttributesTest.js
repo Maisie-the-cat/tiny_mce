@@ -1,8 +1,6 @@
 asynctest(
   'browser.tinymce.plugins.table.TableDefaultAttributesTest',
   [
-    'ephox.agar.api.Assertions',
-    'ephox.agar.api.Chain',
     'ephox.agar.api.GeneralSteps',
     'ephox.agar.api.Logger',
     'ephox.agar.api.Pipeline',
@@ -10,12 +8,10 @@ asynctest(
     'ephox.mcagar.api.TinyApis',
     'ephox.mcagar.api.TinyLoader',
     'ephox.mcagar.api.TinyUi',
-    'tinymce.core.Env',
     'tinymce.plugins.table.Plugin',
-    'tinymce.plugins.table.test.TableTestUtils',
     'tinymce.themes.modern.Theme'
   ],
-  function (Assertions, Chain, GeneralSteps, Logger, Pipeline, Step, TinyApis, TinyLoader, TinyUi, Env, TablePlugin, TableTestUtils, ModernTheme) {
+  function (GeneralSteps, Logger, Pipeline, Step, TinyApis, TinyLoader, TinyUi, TablePlugin, ModernTheme) {
     var success = arguments[arguments.length - 2];
     var failure = arguments[arguments.length - 1];
 
