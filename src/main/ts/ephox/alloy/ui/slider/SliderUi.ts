@@ -56,7 +56,7 @@ const sketch = function (detail, components, spec, externals) {
   }
 
   const getYOffset = function (slider, spectrumBounds, detail) {
-    return getOffset(slider, spectrumBounds, detail, getXCentre, 'top', 'height');
+    return getOffset(slider, spectrumBounds, detail, getYCentre, 'top', 'height');
   };
 
   const getPos = function (slider, getOffset, edgeProperty) {
