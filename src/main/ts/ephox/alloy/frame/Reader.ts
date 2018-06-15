@@ -18,6 +18,7 @@ const iframeDoc = (element: SugarElement): Option<SugarDocument> => {
   }
 };
 
+// NOTE: This looks like it is only used in the demo. Move out.
 const doc = (element: SugarElement): SugarDocument => {
   const optDoc = iframeDoc(element);
   return optDoc.getOrThunk(() => {
