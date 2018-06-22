@@ -49,6 +49,7 @@ export interface SliderSpec extends CompositeSketchSpec {
 
   getInitialValue: () => number;
   onInit?: (component: AlloyComponent, thumb: AlloyComponent, value: Number) => void;
+  orientation?: string;
 }
 
 export interface SliderSketcher extends CompositeSketch<SliderSpec, SliderDetail> {
