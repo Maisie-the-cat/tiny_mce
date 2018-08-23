@@ -68,16 +68,6 @@ UnitTest.asynctest('MatrixMenuTest', (success, failure) => {
       AlloyTriggers.dispatch(component, target, SystemEvents.focusItem());
     });
 
-    const cAssertStore = (label, expected) => {
-      return Chain.op(() => {
-        store.assertEq(label, expected);
-      });
-    };
-
-    const cClearStore = Chain.op(() => {
-      store.clear();
-    });
-
     const cAssertSelectedStates = (label, expected) => {
       return NamedChain.direct('menu', cAssertStructure(label, ApproxStructure.build((s, str, arr) => {
         return s.element('ol', {
@@ -111,35 +101,35 @@ UnitTest.asynctest('MatrixMenuTest', (success, failure) => {
           NamedChain.direct('menu', UiFinder.cFindIn('li[data-value="alpha"]'), 'alpha'),
           NamedChain.direct('menu', UiFinder.cFindIn('li[data-value="beta"]'), 'beta'),
 
-          cAssertStore('Before focusItem event', [ ]),
+          store.cAssertEq('Before focusItem event', [ ]),
 
           NamedChain.direct('alpha', cTriggerFocusItem, '_'),
 
           cAssertSelectedStates('After focusing item on alpha', [ true, false, false, false ]),
 
-          cAssertStore('After focusItem event (alpha)', [ 'menu.events.focus' ]),
+          store.cAssertEq('After focusItem event (alpha)', [ 'menu.events.focus' ]),
 
-          cClearStore,
+          store.cClear,
           NamedChain.direct('beta', cTriggerFocusItem, '_'),
           cAssertSelectedStates('After focusing item on beta', [ false, true, false, false ]),
-          cAssertStore('After focusItem event (beta)', [ 'menu.events.focus' ]),
-          cClearStore,
+          store.cAssertEq('After focusItem event (beta)', [ 'menu.events.focus' ]),
+          store.cClear,
 
           NamedChain.direct('menu', Chain.op((menu) => {
             Keyboard.keydown(Keys.down(), { }, menu);
           }), '_'),
 
           cAssertSelectedStates('After pressing down on menu (with beta focus)', [ false, false, false, true ]),
-          cAssertStore('After focusItem event (beta)', [ 'menu.events.focus' ]),
-          cClearStore,
+          store.cAssertEq('After pressing down on beta', [ 'menu.events.focus' ]),
+          store.cClear,
 
           NamedChain.direct('menu', Chain.op((menu) => {
             Keyboard.keydown(Keys.left(), { }, menu);
           }), '_'),
 
           cAssertSelectedStates('After pressing left on menu (with delta focus)', [ false, false, true, false ]),
-          cAssertStore('After focusItem event (beta)', [ 'menu.events.focus' ]),
-          cClearStore
+          store.cAssertEq('After pressing left on delta', [ 'menu.events.focus' ]),
+          store.cClear
 
         ])
       ])
