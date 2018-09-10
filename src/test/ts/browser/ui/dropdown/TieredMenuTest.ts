@@ -1,5 +1,5 @@
 
-import { Assertions, Chain, Keyboard, Keys, Step } from '@ephox/agar';
+import { Assertions, Chain, Keyboard, Keys, Step, ApproxStructure } from '@ephox/agar';
 import { UnitTest } from '@ephox/bedrock';
 import { Objects } from '@ephox/boulder';
 import { Arr, Obj } from '@ephox/katamari';
@@ -98,6 +98,33 @@ UnitTest.asynctest('TieredMenuTest', (success, failure) => {
     });
 
     return [
+      Assertions.sAssertStructure(
+        'Original structure test',
+        ApproxStructure.build((s, str, arr) => {
+          return s.element('div', {
+            classes: [ arr.has('test-menu') ],
+            children: [
+              s.element('ol', {
+                classes: [ arr.has('menu'), arr.has('selected-menu') ],
+                children: [
+                  s.element('li', {
+                    classes: [ arr.has('item'), arr.has('selected-item') ]
+                  }),
+                  s.element('li', {
+                    classes: [ arr.has('item'), arr.not('selected-item') ]
+                  }),
+                  s.element('li', {
+                    classes: [ arr.has('item'), arr.not('selected-item') ]
+                  })
+                ]
+              })
+            ]
+          })
+        }),
+        component.element()
+      ),
+
+
       Step.sync(() => {
         Keying.focusIn(component);
       }),
@@ -107,7 +134,6 @@ UnitTest.asynctest('TieredMenuTest', (success, failure) => {
       ]),
       Keyboard.sKeydown(doc, Keys.down(), { }),
       Keyboard.sKeydown(doc, Keys.right(), { })
-
       // TODO: Beef up tests
     ];
   }, () => { success(); }, failure);
