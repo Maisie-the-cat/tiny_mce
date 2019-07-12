@@ -3,12 +3,17 @@ import { UnitTest } from '@ephox/bedrock';
 import { TinyApis, TinyLoader, TinyUi } from '@ephox/mcagar';
 import NonbreakingPlugin from 'tinymce/plugins/nonbreaking/Plugin';
 import theme from 'tinymce/themes/silver/Theme';
+import Env from 'tinymce/core/api/Env';
+import VisualCharsPlugin from 'tinymce/plugins/visualchars/Plugin';
 
 UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTypingTest', (success, failure) => {
   // Note: Uses RealKeys, so needs a browser. Headless won't work.
 
   theme();
   NonbreakingPlugin();
+  VisualCharsPlugin();
+
+  const isIE = Env.ie && Env.ie <= 11;
 
   TinyLoader.setup((editor, onSuccess, onFailure) => {
     const tinyUi = TinyUi(editor);
@@ -29,7 +34,7 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
               s.element('p', {
                 children: [
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
@@ -55,7 +60,7 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
@@ -87,12 +92,12 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
                   }),
-                  s.text(str.is('\uFEFF' + 'test'))
+                  s.text(str.is(isIE ? 'test' : '\uFEFF' + 'test'))
                 ]
               })
             ]
@@ -116,13 +121,13 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
               s.element('p', {
                 children: [
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
                   }),
-                  s.text(str.is('\uFEFF' + '\u00a0'))
-                ]
+                  s.text(str.is(Env.gecko ? '\uFEFF' + ' ' : (isIE ? ' ' : '\uFEFF' + '\u00a0')))
+                ].concat(Env.gecko ? [ s.element('br', {})] : [])
               })
             ]
           });
@@ -142,7 +147,7 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
@@ -166,13 +171,13 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
                   }),
-                  s.text(str.is('\uFEFF' + 'test\u00a0'))
-                ]
+                  s.text(str.is(Env.gecko ? '\uFEFF' + 'test ' : (isIE ? 'test ' : '\uFEFF' + 'test\u00a0')))
+                ].concat(Env.gecko ? [ s.element('br', {})] : [])
               })
             ]
           });
@@ -192,7 +197,7 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
@@ -216,13 +221,13 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
                   }),
-                  s.text(str.is('\uFEFF' + 'test\u00a0'))
-                ]
+                  s.text(str.is(Env.gecko ? '\uFEFF' + 'test ' : (isIE ? 'test ' : '\uFEFF' + 'test\u00a0')))
+                ].concat(Env.gecko ? [ s.element('br', {})] : [])
               })
             ]
           });
@@ -240,13 +245,13 @@ UnitTest.asynctest('browser.tinymce.plugins.nonbreaking.NonbreakingVisualCharsTy
                 children: [
                   s.text(str.is('test')),
                   s.element('span', {
-                    classes: [ arr.has('mce-nbsp') ],
+                    classes: [ arr.has('mce-nbsp-wrap'), arr.has('mce-nbsp') ],
                     children: [
                       s.text(str.is('\u00a0'))
                     ]
                   }),
-                  s.text(str.is('\uFEFF' + 'test test\u00a0'))
-                ]
+                  s.text(str.is(Env.gecko ? '\uFEFF' + 'test test ' : (isIE ? 'test test ' : '\uFEFF' + 'test test\u00a0')))
+                ].concat(Env.gecko ? [ s.element('br', {})] : [])
               })
             ]
           });
