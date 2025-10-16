@@ -1,3 +1,5 @@
+// Keep this file in sync between the agar and agar-sw cross importing provded to painfull
+
 export type LogLevel = 'info' | 'debug';
 
 export type UUID = `${string}-${string}-${string}-${string}-${string}`;
